@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+logs/
+checkpoints/
+*.npz
+*.npy
+*.nbc
+*.nbi
+*.pyc
+.env
