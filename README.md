@@ -35,6 +35,10 @@ The separate [STDP trace-robustness chart](docs/stdp-robustness.png) and [measur
 
 See [reproducibility notes](docs/REPRODUCIBILITY.md) for the exact commands and one-thread settings, parameters, verification environment, results, and limitations.
 
+## Neural trading research protocol
+
+I added a [broker decision research protocol](docs/TRADING_RESEARCH_PROTOCOL.md) with a synthetic abstention example, chronological evaluation design, baseline comparisons, and risk gates. It is a proposal for future experiments. Neurocore does not contain a trading model or broker integration, and the example reports no measured trading result.
+
 ## Optional MNIST experiment
 
 The training script expects a locally supplied NumPy archive at `data/mnist.npz` containing arrays named `x_train`, `y_train`, `x_test` and `y_test` (28 × 28 grayscale digit inputs, pixel values 0–255, labels 0–9). Obtain MNIST separately under its applicable terms.
