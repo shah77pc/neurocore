@@ -12,15 +12,15 @@ This archived visualization shows 400 learned digit-shaped receptive fields from
 - Unsupervised feature learning with trace-based STDP, lateral inhibition and homeostasis.
 - A separate reward-modulated readout, using an eligibility trace and scalar reward prediction error.
 - A standalone nonlinear dendritic branch experiment. It is not integrated into the cortex.
-- A training driver, JSON-lines run reports, and seven focused tests for local learning rules.
+- A training driver, JSON-lines run reports, and eight focused tests, including an isolated STDP trace-robustness regression.
 
 ## Run the tests
 
-Use a Python version supported by NumPy and Numba, such as Python 3.12. Create an isolated environment, install the dependencies, and run:
+I verified all eight tests with Python 3.12.16 (Linux x86-64) in the environment recorded in `requirements-repro.txt`. Create an isolated environment and install the recorded dependencies, including Matplotlib (imported by the synthetic experiment helper used in the robustness test).
 
 ```sh
-python -m pip install -r requirements.txt
-python -m pytest -q test_core.py
+python -m pip install -r requirements-repro.txt
+python -m pytest -q -p no:cacheprovider test_core.py test_stdp_robustness.py
 ```
 
 The tests construct their own synthetic inputs and need no dataset or network access after installation.
@@ -31,7 +31,9 @@ I included a dataset-free illustration of local spike-timing plasticity and late
 
 ![Actual synthetic learning-rule experiment](docs/synthetic-learning-rules.png)
 
-See [reproducibility notes](docs/REPRODUCIBILITY.md) for exact parameters, the verification environment, results, and limitations.
+The separate [STDP trace-robustness chart](docs/stdp-robustness.png) and [measured CSV](docs/stdp_robustness.csv) check the isolated pair-update equation across a deterministic parameter grid. They are implementation-consistency checks, not evidence of biological fidelity or classifier performance.
+
+See [reproducibility notes](docs/REPRODUCIBILITY.md) for the exact commands and one-thread settings, parameters, verification environment, results, and limitations.
 
 ## Optional MNIST experiment
 
