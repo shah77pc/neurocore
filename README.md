@@ -1,6 +1,6 @@
 # Neurocore
 
-I built Neurocore to explore how a spiking neural circuit can learn with local plasticity rules instead of backpropagation. The Python implementation uses NumPy and Numba to simulate excitatory and inhibitory leaky integrate-and-fire (LIF) neurons, with trace-based spike-timing-dependent plasticity (STDP), adaptive thresholds, and bounded synaptic weights.
+Neurocore started with a question: could a spiking neural circuit learn through local plasticity rules instead of backpropagation? I wanted to explore that question in a small, inspectable software simulation. The Python implementation uses NumPy and Numba to simulate excitatory and inhibitory leaky integrate-and-fire (LIF) neurons, with trace-based spike-timing-dependent plasticity (STDP), adaptive thresholds, and bounded synaptic weights.
 
 ![400 learned receptive fields](learned_fields.png)
 
