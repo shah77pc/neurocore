@@ -25,13 +25,15 @@ python -m pytest -q -p no:cacheprovider test_core.py test_stdp_robustness.py
 
 The tests construct their own synthetic inputs and need no dataset or network access after installation.
 
+A [successful hosted test run](https://github.com/shah77pc/neurocore/actions/runs/52775400029) also checked this command on the branch for [CI pull request #1](https://github.com/shah77pc/neurocore/pull/1). That run validates the proposed workflow on the pull-request branch, not an already-merged workflow on `main`.
+
 ## Reproducible synthetic experiment
 
 I included a dataset-free illustration of local spike-timing plasticity and lateral inhibition. It runs directly against the model's actual update function and saves a chart and CSV measurements.
 
 ![Actual synthetic learning-rule experiment](docs/synthetic-learning-rules.png)
 
-The separate [STDP trace-robustness chart](docs/stdp-robustness.png) and [measured CSV](docs/stdp_robustness.csv) check the isolated pair-update equation across a deterministic parameter grid. They are implementation-consistency checks, not evidence of biological fidelity or classifier performance.
+The separate [STDP trace-robustness chart](docs/stdp-robustness.png) and [measured CSV](docs/stdp_robustness.csv) check the isolated pair-update equation across 792 deterministic cases: four initial probe weights, three trace constants, two depression learning rates, and 33 signed timing offsets. All cases preserved the probe weight bounds [0, 1]; the largest absolute deviation from the analytic update was approximately 5.25 × 10⁻¹⁷. I treat these as implementation-consistency checks, not evidence of biological fidelity, learning quality, or classifier performance.
 
 See [reproducibility notes](docs/REPRODUCIBILITY.md) for the exact commands and one-thread settings, parameters, verification environment, results, and limitations.
 
