@@ -25,6 +25,14 @@ python -m pytest -q test_core.py
 
 The tests construct their own synthetic inputs and need no dataset or network access after installation.
 
+## Reproducible synthetic experiment
+
+I included a dataset-free illustration of local spike-timing plasticity and lateral inhibition. It runs directly against the model's actual update function and saves a chart and CSV measurements.
+
+![Actual synthetic learning-rule experiment](docs/synthetic-learning-rules.png)
+
+See [reproducibility notes](docs/REPRODUCIBILITY.md) for exact parameters, the verification environment, results, and limitations.
+
 ## Optional MNIST experiment
 
 The training script expects a locally supplied NumPy archive at `data/mnist.npz` containing arrays named `x_train`, `y_train`, `x_test` and `y_test` (28 × 28 grayscale digit inputs, pixel values 0–255, labels 0–9). Obtain MNIST separately under its applicable terms.
